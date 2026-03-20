@@ -4,8 +4,14 @@ from sqlalchemy.orm import DeclarativeBase
 from src.config import settings
 
 
-engine = create_async_engine(settings.DB_URL, echo=True)
-async_session = async_sessionmaker(engine, expire_on_commit=False)
+main_engine = create_async_engine(settings.MAIN_DB_URL, echo=True)
+main_async_session = async_sessionmaker(main_engine, expire_on_commit=False)
 
-class Base(DeclarativeBase):
+analytics_engine = create_async_engine(settings.ANALYTICS_DB_URL, echo=True)
+analytics_async_session = async_sessionmaker(analytics_engine, expire_on_commit=False)
+
+class Main_Base(DeclarativeBase):
+    pass
+
+class Analytics_Base(DeclarativeBase):
     pass
