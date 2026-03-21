@@ -14,10 +14,14 @@ class Settings(BaseSettings):
     ANALYTICS_DB_PASS: str
     ANALYTICS_DB_USER: str
 
+    JWT_SECRET_KEY: str
+    JWT_ALGORITHM: str
+    JWT_ACCESS_TOKEN_EXPIRE_MINUTES: int
+
 
     @property
     def MAIN_DB_URL(self):
-        return f"postgresql+asyncpg://{self.MAIN_DB_USER}:{self.MAIN_DB_PASS}@{self.MAIN_DB_HOST}:{self.DB_PORT}/{self.MAIN_DB_NAME}"
+        return f"postgresql+asyncpg://{self.MAIN_DB_USER}:{self.MAIN_DB_PASS}@{self.MAIN_DB_HOST}:{self.MAIN_DB_PORT}/{self.MAIN_DB_NAME}"
 
     @property
     def ANALYTICS_DB_URL(self):

@@ -2,7 +2,7 @@ from src.database import Main_Base
 from sqlalchemy.orm import mapped_column,Mapped
 from sqlalchemy import Integer,ForeignKey,Boolean
 
-class Blacklist(Main_Base):
+class BlacklistORM(Main_Base):
 
     __tablename__ = 'blacklist'
 

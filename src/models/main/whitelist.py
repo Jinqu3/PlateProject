@@ -2,7 +2,7 @@ from src.database import Main_Base
 from sqlalchemy.orm import mapped_column,Mapped
 from sqlalchemy import Integer,Boolean,ForeignKey
 
-class Whitelist(Main_Base):
+class WhitelistORM(Main_Base):
 
     __tablename__ = 'whitelist'
 

@@ -1,8 +1,8 @@
 from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine
 from sqlalchemy.orm import DeclarativeBase
-
+from sqlalchemy import text
 from src.config import settings
-
+import asyncio
 
 main_engine = create_async_engine(settings.MAIN_DB_URL, echo=True)
 main_async_session = async_sessionmaker(main_engine, expire_on_commit=False)

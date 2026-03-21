@@ -2,7 +2,7 @@ from src.database import Main_Base
 from sqlalchemy.orm import mapped_column,Mapped
 from sqlalchemy import String,Integer,Boolean
 
-class Users(Main_Base):
+class UsersORM(Main_Base):
 
     __tablename__ = 'users'
 

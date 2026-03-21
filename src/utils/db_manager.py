@@ -1,15 +1,17 @@
 from typing import Optional,Dict,Type
-from sqlalchemy.ext.asyncio import async_sessionmaker
+from sqlalchemy.ext.asyncio import async_sessionmaker,AsyncSession
 
 class DBManager:
 
     def __init__(
         self,
-        session_factory: async_sessionmaker,
-        repositories: Optional[Dict[str,Type], None] = None,
+        session_factory: async_sessionmaker[AsyncSession],
+        repositories: Dict[str,Type] | None = None,
     ):
         self.session_factory = session_factory
-        self.repositories = repositories
+        self.repositories = repositories or {}
+        self.session: Optional[AsyncSession] = None
+
 
     async def __aenter__(self):
         self.session = self.session_factory()
@@ -20,11 +22,16 @@ class DBManager:
         return self
 
     async def __aexit__(self,*args):
-        await self.session.rollback()
-        await self.session.close()
+        if self.session:
+            try:
+                await self.session.rollback()
+            except Exception:
+                pass
+            await self.session.close()
 
     async def commit(self):
-        await self.session.commit()
+        if self.session:
+            await self.session.commit()
 
     async def rollback(self):
         await self.session.rollback()

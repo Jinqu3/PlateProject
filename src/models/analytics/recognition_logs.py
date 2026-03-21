@@ -3,7 +3,7 @@ from sqlalchemy import String, Integer, Float,ForeignKey, JSON
 from sqlalchemy.orm import Mapped, mapped_column
 from src.database import Analytics_Base
 
-class RecognitionLogs(Analytics_Base):
+class RecognitionLogsORM(Analytics_Base):
 
     __tablename__ = "recognition_logs"
 

@@ -2,7 +2,7 @@ from src.database import Main_Base
 from sqlalchemy.orm import mapped_column,Mapped
 from sqlalchemy import String,Integer,ForeignKey
 
-class Vehicle(Main_Base):
+class VehiclesORM(Main_Base):
 
     __tablename__ = 'vehicle'
 

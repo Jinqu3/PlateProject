@@ -3,7 +3,7 @@ from sqlalchemy.orm import mapped_column,Mapped
 from sqlalchemy import String,Integer
 from datetime import datetime,timezone
 
-class Drivers(Main_Base):
+class DriversORM(Main_Base):
 
     __tablename__ = 'drivers'
 
