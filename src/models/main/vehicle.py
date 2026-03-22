@@ -7,12 +7,11 @@ class VehiclesORM(Main_Base):
     __tablename__ = 'vehicle'
 
     id: Mapped[int] = mapped_column(Integer,primary_key=True)
-    driver: Mapped[int] = mapped_column(
+    driver_id: Mapped[int] = mapped_column(Integer,
         ForeignKey('drivers.id',
                    ondelete='CASCADE',
                    onupdate='CASCADE',
                    ),
-        unique=True,
         nullable=False
     )
     plate_number: Mapped[str] = mapped_column(

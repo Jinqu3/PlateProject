@@ -1,11 +1,18 @@
-from fastapi import Depends, HTTPException,Request
+from fastapi import Depends, HTTPException,Request,Query
 from typing import Annotated
+from pydantic import BaseModel
 import jwt
 
 from src.repositories.main.vehicle import VehicleRepository
 from src.database import main_async_session,analytics_async_session
 from src.utils.db_manager import DBManager
 from src.config import settings
+
+class PaginationParams(BaseModel):
+    page: Annotated[int | None, Query(default=1, ge=1, title="Page")]
+    per_page: Annotated[int | None, Query(default=5, ge=1, le=20, title="PerPage")]
+
+PaginationDep = Annotated[PaginationParams, Depends()]
 
 def get_token(request: Request) -> str:
     access_token = request.cookies.get("access_token", None)

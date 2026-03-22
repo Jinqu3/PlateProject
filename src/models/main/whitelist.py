@@ -7,7 +7,7 @@ class WhitelistORM(Main_Base):
     __tablename__ = 'whitelist'
 
     id: Mapped[int] = mapped_column(Integer, primary_key=True)
-    vehicle: Mapped[int] = mapped_column(
+    vehicle_id: Mapped[int] = mapped_column(
         ForeignKey('vehicle.id',
                    ondelete='CASCADE',
                    onupdate='CASCADE',
