@@ -1,7 +1,7 @@
 from src.database import Main_Base
 from sqlalchemy.orm import mapped_column,Mapped
-from sqlalchemy import String,Integer
-from datetime import datetime,timezone
+from sqlalchemy import String,Integer,DateTime,func
+from datetime import datetime
 
 class DriversORM(Main_Base):
 
@@ -42,7 +42,9 @@ class DriversORM(Main_Base):
         comment='email'
     )
     created_at: Mapped[datetime] = mapped_column(
-        default=datetime.now(timezone.utc),
+        DateTime(timezone=True),
+        server_default=func.now(),
+        nullable=False,
         comment="Время создания. timezone = UTC"
     )
 

@@ -1,12 +1,12 @@
 from src.models.main import VehiclesORM,DriversORM
-from src.repositories.mappers.vehicle import VehicleMapper
+from src.repositories.mappers.vehicles import VehiclesMapper
 from src.repositories.base import BaseRepository
 from sqlalchemy import select,func
 
 
-class VehicleRepository(BaseRepository):
+class VehiclesRepository(BaseRepository):
     model = VehiclesORM
-    mapper = VehicleMapper
+    mapper = VehiclesMapper
 
 
     async def get_filtered_by(

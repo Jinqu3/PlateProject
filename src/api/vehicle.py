@@ -1,9 +1,9 @@
-from src.shemas.main.vehicle import VehicleChangeRequest,VehicleAddRequest
+from src.shemas.main.vehicles import VehicleChangeRequest,VehicleAddRequest
 from fastapi import APIRouter,Body
 from src.api.dependencies import MainDBDep,PaginationDep
-from src.services.main.vehicle import VehicleService
+from src.services.main.vehicles import VehiclesService
 
-router = APIRouter(prefix="/api/vehicle", tags=["Транспортные средства"])
+router = APIRouter(prefix="/api/vehicles", tags=["Транспортные средства"])
 
 @router.get("")
 async def get_vehicles(
@@ -17,7 +17,7 @@ async def get_vehicles(
     model: str | None = None,
     color: str | None = None
 ):
-    res = await VehicleService(db).get_vehicles(
+    res = await VehiclesService(db).get_vehicles(
         pagination=pagination,
         driver_name = driver_name,
         driver_last_name = driver_last_name,
@@ -35,7 +35,7 @@ async def get_vehicle(
     vehicle_id: int,
     db: MainDBDep
 ):
-    res = await VehicleService(db).get_vehicle(vehicle_id = vehicle_id)
+    res = await VehiclesService(db).get_vehicle(vehicle_id = vehicle_id)
     return {'status': 'OK', 'data': res}
 
 @router.post("")
@@ -43,7 +43,7 @@ async def add_vehicle(
     db: MainDBDep,
     data: VehicleAddRequest = Body()
 ):
-    res = await VehicleService(db).add_vehicle(data)
+    res = await VehiclesService(db).add_vehicle(data)
     return {'status':'OK', 'data': res}
 
 @router.patch("/{vehicle_id}")
@@ -52,9 +52,15 @@ async def change_vehicle(
     vehicle_id: int,
     data: VehicleChangeRequest = Body(),
 ):
-    res = await VehicleService(db).change_vehicle(vehicle_id = vehicle_id, data = data)
+    res = await VehiclesService(db).change_vehicle(vehicle_id = vehicle_id, data = data)
     return {'status': 'OK', 'data': res}
 
-
+@router.delete("/{vehicle_id}")
+async def delete_vehicle(
+    db: MainDBDep,
+    vehicle_id: int,
+):
+    await VehiclesService(db).delete_vehicle(vehicle_id = vehicle_id)
+    return {'status': 'OK'}
 
 

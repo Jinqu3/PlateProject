@@ -1,9 +1,9 @@
 from src.services.base import BaseService
-from src.shemas.main.vehicle import VehicleAddRequest, VehicleChangeRequest
+from src.shemas.main.vehicles import VehicleAddRequest, VehicleChangeRequest
 from fastapi import Body
 from src.api.dependencies import PaginationDep
 
-class VehicleService(BaseService):
+class VehiclesService(BaseService):
 
     async def add_vehicle(self, data: VehicleAddRequest = Body()):
         res = await self.db.vehicle.add(data)

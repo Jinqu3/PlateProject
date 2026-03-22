@@ -31,12 +31,13 @@ class BaseRepository:
         return self.mapper.map_to_domain_entity(result)
 
 
-    async def update(self, data: BaseModel, exclude_unset:bool = False, **filter_by):
+    async def update(self, data: BaseModel, exclude_unset: bool = True, **filter_by):
         if not await self.get_one_or_none(**filter_by):
             return Exception
 
-        update_stmt = update(self.model).filter_by(**filter_by).values(**data.model_dump(exclude_unset=exclude_unset))
-        await self.session.execute(update_stmt)
+        update_stmt = update(self.model).filter_by(**filter_by).values(**data.model_dump(exclude_unset=exclude_unset)).returning(self.model)
+        result = (await self.session.execute(update_stmt)).scalars().one()
+        return self.mapper.map_to_domain_entity(result)
 
     async def delete(self, **filter_by):
         delete_stmt = delete(self.model).filter_by(**filter_by)
