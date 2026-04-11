@@ -1,9 +1,9 @@
-from src.shemas.main.vehicles import VehicleChangeRequest,VehicleAddRequest
+from src.schemas.main.vehicles import VehicleChangeRequest,VehicleAddRequest
 from fastapi import APIRouter,Body
 from src.api.dependencies import MainDBDep,PaginationDep
 from src.services.main.vehicles import VehiclesService
 
-router = APIRouter(prefix="/api/vehicles", tags=["Транспортные средства"])
+router = APIRouter(prefix="/vehicles", tags=["Транспортные средства"])
 
 @router.get("")
 async def get_vehicles(

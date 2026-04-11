@@ -1,5 +1,5 @@
 from src.services.base import BaseService
-from src.shemas.main.drivers import DriverAddRequest,DriverChangeRequest,DriverAdd
+from src.schemas.main.drivers import DriverAddRequest,DriverChangeRequest,DriverAdd
 from fastapi import Body
 from src.api.dependencies import PaginationDep
 from datetime import datetime

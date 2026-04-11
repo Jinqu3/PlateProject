@@ -1,6 +1,6 @@
 from src.repositories.mappers.base import DataMapper
 from src.models.main.vehicles import VehiclesORM
-from src.shemas.main.vehicles import Vehicle
+from src.schemas.main.vehicles import Vehicle
 
 
 class VehiclesMapper(DataMapper):

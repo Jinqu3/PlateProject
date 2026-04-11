@@ -1,5 +1,5 @@
 from src.services.base import BaseService
-from src.shemas.main.vehicles import VehicleAddRequest, VehicleChangeRequest
+from src.schemas.main.vehicles import VehicleAddRequest, VehicleChangeRequest
 from fastapi import Body
 from src.api.dependencies import PaginationDep
 

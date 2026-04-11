@@ -3,9 +3,9 @@ from datetime import datetime, timezone
 
 from src.api.dependencies import MainDBDep, PaginationDep
 from src.services.main.drivers import DriversService
-from src.shemas.main.drivers import DriverAddRequest,DriverChangeRequest
+from src.schemas.main.drivers import DriverAddRequest,DriverChangeRequest
 
-router = APIRouter(prefix="/api/drivers", tags=["Водители"])
+router = APIRouter(prefix="/drivers", tags=["Водители"])
 
 @router.get("")
 async def get_drivers(
