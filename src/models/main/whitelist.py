@@ -1,10 +1,11 @@
 from src.database import Main_Base
-from sqlalchemy.orm import mapped_column,Mapped,
+from sqlalchemy.orm import mapped_column,Mapped,relationship
 from sqlalchemy import Integer,Boolean,ForeignKey
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
     from src.models.main.vehicles import VehiclesORM
+
 
 class WhitelistORM(Main_Base):
 
@@ -20,5 +21,5 @@ class WhitelistORM(Main_Base):
         nullable=False
     )
     is_active: Mapped[bool] = mapped_column(Boolean, default=True)
-    whitelisted: Mapped[list['VehiclesORM']] = mapped_column()
+    vehicle: Mapped["VehiclesORM"] = relationship(back_populates='whitelisted')
 

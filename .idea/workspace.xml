@@ -5,34 +5,15 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="cfe38441-bc7c-4084-b23f-3b08bb819864" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/src/api/whitelist.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/exceptions.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/repositories/main/users.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/repositories/main/whitelist.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/repositories/mappers/users.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/repositories/mappers/whitelist.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/schemas/main/users.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/schemas/main/whitelist.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/services/main/users.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/services/main/whitelist.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/PlateProject.iml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/PlateProject.iml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/poetry.lock" beforeDir="false" afterPath="$PROJECT_DIR$/poetry.lock" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/pyproject.toml" beforeDir="false" afterPath="$PROJECT_DIR$/pyproject.toml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/api/dependencies.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/api/dependencies.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/api/drivers.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/api/drivers.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/api/users.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/api/users.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/api/vehicle.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/api/vehicle.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/main.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/models/main/vehicles.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/models/main/vehicles.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/models/main/whitelist.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/models/main/whitelist.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/repositories/mappers/drivers.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/repositories/mappers/drivers.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/repositories/mappers/vehicles.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/repositories/mappers/vehicles.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/services/base.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/services/base.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/services/main/drivers.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/services/main/drivers.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/services/main/vehicles.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/services/main/vehicles.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/shemas/main/drivers.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/schemas/main/drivers.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/shemas/main/vehicles.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/schemas/main/vehicles.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/repositories/base.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/repositories/base.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/repositories/main/whitelist.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/repositories/main/whitelist.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/schemas/main/whitelist.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/schemas/main/whitelist.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/services/main/whitelist.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/services/main/whitelist.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />

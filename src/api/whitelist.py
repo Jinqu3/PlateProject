@@ -18,7 +18,7 @@ async def check_vehicle_in_whitelist(id:int, db: MainDBDep):
         result = "Данный автомобиль не находится в белом списке"
     else:
         result = "Данный автомобиль находится в белом списке"
-    return {"status": "ok", "data": result}
+    return {"status": result, "data": whitelist}
 
 @router.delete("/{id}")
 async def delete_vehicle_from_whitelist(id:int, db: MainDBDep):

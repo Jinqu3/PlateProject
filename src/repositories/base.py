@@ -24,7 +24,6 @@ class BaseRepository:
             return None
         return self.mapper.map_to_domain_entity(result)
 
-
     async def add(self, data: BaseModel):
         add_stmt = insert(self.model).values(**data.model_dump()).returning(self.model)
         result = (await self.session.execute(add_stmt)).scalars().one()

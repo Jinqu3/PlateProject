@@ -1,6 +1,10 @@
 from src.database import Main_Base
-from sqlalchemy.orm import mapped_column,Mapped
+from sqlalchemy.orm import mapped_column,Mapped,relationship
 from sqlalchemy import String,Integer,ForeignKey
+from typing import TYPE_CHECKING,Optional
+
+if TYPE_CHECKING:
+    from src.models.main.whitelist import WhitelistORM
 
 class VehiclesORM(Main_Base):
 
@@ -23,3 +27,4 @@ class VehiclesORM(Main_Base):
     brand: Mapped[str] = mapped_column(String(50), nullable=True)
     model: Mapped[str] = mapped_column(String(50), nullable=True)
     color: Mapped[str] = mapped_column(String(50), nullable=True)
+    whitelisted: Mapped[Optional["WhitelistORM"]]  = relationship(back_populates='vehicle')
